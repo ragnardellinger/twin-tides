@@ -5,7 +5,7 @@ import { PALETTES, rng } from './coves.js';
 
 export const PANEL_W = 600, PANEL_H = 470;
 const HORIZON = 198;
-export const SHORE = { low: 274, high: 340 }; // the whole game in two numbers
+export const SHORE = { low: 266, high: 362 }; // the whole game in two numbers
 
 const TAU = Math.PI * 2;
 function grad(g, y0, y1, stops) {
@@ -227,6 +227,36 @@ function paintDetails(g, cove, p, r, shore) {
   g.beginPath(); g.moveTo(462, 448); g.quadraticCurveTo(452, 434, 440, 430); g.stroke();
 }
 
+// High water does not stop at its foam line: a sheet of shallow sea keeps
+// going up the beach and swallows most of the sand the low panel showed dry.
+// Painted over the sand and its details, under the things themselves, so the
+// flood reads at a glance while every difference stays crisp on top of it.
+function paintFlood(g, p, shore) {
+  const wash = g.createLinearGradient(0, shore - 8, 0, 446);
+  wash.addColorStop(0, 'rgba(20,88,124,.80)');
+  wash.addColorStop(0.45, 'rgba(28,110,144,.64)');
+  wash.addColorStop(1, 'rgba(56,140,160,.36)');
+  g.fillStyle = wash; g.beginPath();
+  for (let x = 0; x <= 600; x += 10) { const y = shoreY(x, shore) - 4; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+  for (let x = 600; x >= 0; x -= 10) g.lineTo(x, 438 + Math.sin(x / 61) * 7 + Math.sin(x / 23) * 3);
+  g.closePath(); g.fill();
+  // foam fingers reaching furthest up the drowned sand
+  for (const [base, a, w] of [[398, 0.5, 4.5], [420, 0.65, 5.5], [440, 0.85, 6]]) {
+    g.strokeStyle = p.foam; g.globalAlpha = a; g.lineWidth = w; g.beginPath();
+    for (let x = 0; x <= 600; x += 10) {
+      const y = base + Math.sin(x / 71 + base) * 6 + Math.sin(x / 19) * 2.2;
+      x ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.stroke(); g.globalAlpha = 1;
+  }
+  // broken foam flecks floating on the sheet
+  g.fillStyle = 'rgba(255,255,255,.5)';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 137) % 600, y = shore + 14 + ((i * 89) % 78);
+    g.beginPath(); g.ellipse(x, y, 7 + (i % 4) * 3, 1.8, 0, 0, TAU); g.fill();
+  }
+}
+
 // ---- the things a tide can move -------------------------------------------
 function shadow(g, w) { ell(g, 3, 16, w, 5, 'rgba(60,45,30,.30)'); }
 const THINGS = {
@@ -433,18 +463,18 @@ function paintThing(g, d, side) {
 }
 
 // The satisfying part: a brass ring and a wax seal on everything found.
-export function paintMarker(g, x, y, rad = 34, pulse = 0) {
+export function paintMarker(g, x, y, rad = 27, pulse = 0) {
   g.save();
-  g.strokeStyle = 'rgba(20,26,44,.55)'; g.lineWidth = 7;
+  g.strokeStyle = 'rgba(20,26,44,.5)'; g.lineWidth = 5;
   g.beginPath(); g.arc(x, y + 2, rad + pulse, 0, TAU); g.stroke();
-  g.strokeStyle = '#ffcf4d'; g.lineWidth = 4.6;
+  g.strokeStyle = '#ffcf4d'; g.lineWidth = 3.4;
   g.beginPath(); g.arc(x, y, rad + pulse, 0, TAU); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.8;
-  g.beginPath(); g.arc(x, y, rad + pulse - 4, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.4;
+  g.beginPath(); g.arc(x, y, rad + pulse - 3.2, 0, TAU); g.stroke();
   const sx = x + rad * 0.72, sy = y - rad * 0.72;
-  ell(g, sx, sy, 11, 11, '#c73e2c'); ell(g, sx, sy, 8, 8, '#e2492f');
-  g.strokeStyle = '#ffe9d2'; g.lineWidth = 3; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(sx - 4.5, sy); g.lineTo(sx - 1, sy + 4); g.lineTo(sx + 5, sy - 4.5); g.stroke();
+  ell(g, sx, sy, 9, 9, '#c73e2c'); ell(g, sx, sy, 6.5, 6.5, '#e2492f');
+  g.strokeStyle = '#ffe9d2'; g.lineWidth = 2.6; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(sx - 3.8, sy); g.lineTo(sx - 0.8, sy + 3.4); g.lineTo(sx + 4.2, sy - 3.8); g.stroke();
   g.restore();
 }
 
@@ -460,6 +490,7 @@ export function paintCove(g, x, y, w, h, cove, side, diffs, found = new Set()) {
   LANDMARKS[cove.landmark](g, cove, p, rng(cove.seed + 41));
   paintSand(g, cove, p, rng(cove.seed + 53), SHORE[side]);
   paintDetails(g, cove, p, rng(cove.seed + 67), SHORE[side]);
+  if (side === 'high') paintFlood(g, p, SHORE.high);
   for (const d of diffs) paintThing(g, d, side);
   // a breath of vignette so the panel reads as a painting, not a diagram
   const v = g.createRadialGradient(300, 220, 240, 300, 235, 470);

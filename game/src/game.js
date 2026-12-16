@@ -156,7 +156,7 @@ function drawPanel(p) {
   text(label, p.x + 62, p.y + 32, 17, '#fff8ea', 'left', 'system-ui, sans-serif');
   if (S.hint) {
     const d = S.hint.d, pulse = Math.sin(S.hint.t * 7) * 7;
-    paintMarker(g, p.x + d.x * p.w, p.y + d.y * p.h, 46 + pulse);
+    paintMarker(g, p.x + d.x * p.w, p.y + d.y * p.h, 40 + pulse);
   }
   for (const r of S.ripples) if (r.side === p.side) {
     const x = p.x + r.nx * p.w, y = p.y + r.ny * p.h;
