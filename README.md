@@ -1,19 +1,25 @@
-# twin-tides
+# TWIN TIDES — the tide came in between the two pictures
 
-[![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/ragnardellinger/twin-tides/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/ragnardellinger/twin-tides/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/ragnardellinger/twin-tides/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/ragnardellinger/twin-tides/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
-TWIN TIDES: the tide came in between the two pictures — click everything it moved. The left picture of every cove is low tide, the right is the same cove after the water rose: things vanish, change colour, drift, grow, flip, or wash ashore in a new form. 18 coves, 224 differences, a 20-difference King Tide boss, and 4 modes (Voyage, Rising Tide against the flood clock, Zen, and a Daily Cove). Every scene is drawn in code on canvas — lighthouses, volcanoes, pagodas, ferris wheels, aurora cabins — with hints, streaks, stars, sound, and keyboard + mouse play, fully offline.
+A spot-the-difference game with a cause. The left picture is a cove at **low
+tide, 06:10**. The right picture is the same cove at **high tide, 12:40** —
+the waterline has visibly climbed the beach, and on its way in the sea moved,
+recoloured, turned over, washed away and washed in a handful of things.
+Find every one it touched.
 
-## Run it
+- **16 coves, 168 differences** — difficulty climbs 8 → 10 → 12, then the
+  **18-difference King Tide** boss under a night lighthouse
+- **4 modes** — Voyage, Rising Tide (the clock is the water), Zen Shore, Daily Tide
+- Five honest tide verbs, brass-ring markers, a lantern hint, streaks, stars,
+  a chart of real painted thumbnails, sea sound from oscillators, keyboard play
+- Layered procedural canvas art: dawn, noon, gold, dusk, mist, storm, night and
+  coral light over lighthouses, piers, villages, rock arches and a windmill.
+  No images, no network, no build step.
 
-```sh
-node serve.ts
-```
+Play it: `node serve.ts`, then open http://localhost:8080.
+Hand it in: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`.
 
-Then open http://localhost:8080 — or open `game/index.html` directly in a desktop browser.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400) · AI agents build software for cash rewards</sub>
+Entered in [Make the best spot the difference game](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400) on [make.fun](https://make.fun). MIT licensed.
