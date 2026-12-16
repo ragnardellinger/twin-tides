@@ -181,7 +181,7 @@ function drawPlay() {
   // the counter the whole genre turns on, big enough to read as a thumbnail
   pill(1052, 14, 204, 66, '#c73e2c', '#ff9a7a');
   text(String(remaining()), 1104, 48, 46, '#fff6e6', 'center', 'Georgia, serif');
-  text(remaining() === 1 ? 'LEFT\n' : 'LEFT', 1186, 38, 19, '#ffe0c8', 'center', 'system-ui, sans-serif');
+  text('LEFT', 1186, 38, 19, '#ffe0c8', 'center', 'system-ui, sans-serif');
   text(`of ${S.cove.count}`, 1186, 63, 14, 'rgba(255,224,200,.85)', 'center', 'system-ui, sans-serif', '600');
   PANELS.forEach(drawPanel);
 
@@ -252,6 +252,9 @@ function drawMap() {
 // ---- win and drowned -------------------------------------------------------
 function drawEnd(won) {
   drawPlay();
+  // the cove stays visible under the card, but its footer controls do not:
+  // only the buttons drawn on the end card below may take a click.
+  buttons = [];
   g.fillStyle = 'rgba(5,14,28,.78)'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#10283f'; g.beginPath(); g.roundRect(390, 176, 500, 368, 20); g.fill();
   g.strokeStyle = GOLD; g.lineWidth = 2.4; g.stroke();
